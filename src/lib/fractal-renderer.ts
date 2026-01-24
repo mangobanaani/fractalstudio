@@ -350,15 +350,18 @@ export class FractalRenderer {
       this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4);
 
       // Present to screen (copy from framebuffer to canvas)
-      this.gl.bindFramebuffer(this.gl.DRAW_FRAMEBUFFER, null);
-      this.gl.bindFramebuffer(this.gl.READ_FRAMEBUFFER, framebuffer);
-      
-      this.gl.blitFramebuffer(
-        0, 0, this.viewport.width, this.viewport.height,
-        0, 0, this.canvas.width, this.canvas.height,
-        this.gl.COLOR_BUFFER_BIT,
-        this.gl.LINEAR
-      );
+      // Only blit if using framebuffers (not direct rendering)
+      if (framebuffer !== null) {
+        this.gl.bindFramebuffer(this.gl.DRAW_FRAMEBUFFER, null);
+        this.gl.bindFramebuffer(this.gl.READ_FRAMEBUFFER, framebuffer);
+
+        this.gl.blitFramebuffer(
+          0, 0, this.viewport.width, this.viewport.height,
+          0, 0, this.canvas.width, this.canvas.height,
+          this.gl.COLOR_BUFFER_BIT,
+          this.gl.LINEAR
+        );
+      }
 
       // Swap buffers for next frame
       this.contextManager.swapBuffers();
