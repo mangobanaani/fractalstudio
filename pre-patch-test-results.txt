@@ -1,0 +1,38 @@
+Unit Tests: 29 passing (2 test suites)
+E2E Tests: 8 passed, 34 failed, 3 skipped (45 total)
+
+Known E2E Failures (baseline):
+[chromium] › e2e/fractal-studio.spec.ts:4:7 › Fractal Studio › should load and render fractal successfully
+[chromium] › e2e/fractal-studio.spec.ts:20:7 › Fractal Studio › should toggle controls visibility with H key
+[chromium] › e2e/fractal-studio.spec.ts:39:7 › Fractal Studio › should switch between fractal presets
+[chromium] › e2e/fractal-studio.spec.ts:86:7 › Fractal Studio › should update parameters through controls
+[chromium] › e2e/fractal-studio.spec.ts:105:7 › Fractal Studio › should maintain 60fps performance during basic interactions
+[chromium] › e2e/fractal-studio.spec.ts:146:7 › Fractal Studio › should preserve fractal state during preset changes
+[firefox] › e2e/fractal-studio.spec.ts:4:7 › Fractal Studio › should load and render fractal successfully
+[firefox] › e2e/fractal-studio.spec.ts:20:7 › Fractal Studio › should toggle controls visibility with H key
+[firefox] › e2e/fractal-studio.spec.ts:39:7 › Fractal Studio › should switch between fractal presets
+[firefox] › e2e/fractal-studio.spec.ts:86:7 › Fractal Studio › should update parameters through controls
+[firefox] › e2e/fractal-studio.spec.ts:105:7 › Fractal Studio › should maintain 60fps performance during basic interactions
+[firefox] › e2e/fractal-studio.spec.ts:146:7 › Fractal Studio › should preserve fractal state during preset changes
+[webkit] › e2e/fractal-studio.spec.ts:4:7 › Fractal Studio › should load and render fractal successfully
+[webkit] › e2e/fractal-studio.spec.ts:20:7 › Fractal Studio › should toggle controls visibility with H key
+[webkit] › e2e/fractal-studio.spec.ts:39:7 › Fractal Studio › should switch between fractal presets
+[webkit] › e2e/fractal-studio.spec.ts:86:7 › Fractal Studio › should update parameters through controls
+[webkit] › e2e/fractal-studio.spec.ts:105:7 › Fractal Studio › should maintain 60fps performance during basic interactions
+[webkit] › e2e/fractal-studio.spec.ts:146:7 › Fractal Studio › should preserve fractal state during preset changes
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:4:7 › Fractal Studio › should load and render fractal successfully
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:20:7 › Fractal Studio › should toggle controls visibility with H key
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:39:7 › Fractal Studio › should switch between fractal presets
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:59:7 › Fractal Studio › should respond to zoom interactions
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:86:7 › Fractal Studio › should update parameters through controls
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:105:7 › Fractal Studio › should maintain 60fps performance during basic interactions
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:128:7 › Fractal Studio › should handle touch gestures on mobile
+[Mobile Chrome] › e2e/fractal-studio.spec.ts:146:7 › Fractal Studio › should preserve fractal state during preset changes
+[Mobile Safari] › e2e/fractal-studio.spec.ts:4:7 › Fractal Studio › should load and render fractal successfully
+[Mobile Safari] › e2e/fractal-studio.spec.ts:20:7 › Fractal Studio › should toggle controls visibility with H key
+[Mobile Safari] › e2e/fractal-studio.spec.ts:39:7 › Fractal Studio › should switch between fractal presets
+[Mobile Safari] › e2e/fractal-studio.spec.ts:59:7 › Fractal Studio › should respond to zoom interactions
+[Mobile Safari] › e2e/fractal-studio.spec.ts:86:7 › Fractal Studio › should update parameters through controls
+[Mobile Safari] › e2e/fractal-studio.spec.ts:105:7 › Fractal Studio › should maintain 60fps performance during basic interactions
+[Mobile Safari] › e2e/fractal-studio.spec.ts:128:7 › Fractal Studio › should handle touch gestures on mobile
+[Mobile Safari] › e2e/fractal-studio.spec.ts:146:7 › Fractal Studio › should preserve fractal state during preset changes
