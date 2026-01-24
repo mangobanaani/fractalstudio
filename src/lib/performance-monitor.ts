@@ -7,6 +7,7 @@ export class PerformanceMonitor {
   private frameStartTime = 0;
   private renderTimes: number[] = [];
   private readonly maxSamples = 60; // Keep last 60 samples
+  private performanceObserver: PerformanceObserver | null = null;
   private metrics: PerformanceMetrics = {
     fps: 0,
     frameTime: 0,
@@ -153,18 +154,25 @@ export class PerformanceMonitor {
     // Use Performance Observer API if available
     if ('PerformanceObserver' in window) {
       try {
-        const observer = new PerformanceObserver((list) => {
+        this.performanceObserver = new PerformanceObserver((list) => {
           for (const entry of list.getEntries()) {
             if (entry.entryType === 'measure') {
               console.log(`[Performance] ${entry.name}: ${entry.duration.toFixed(2)}ms`);
             }
           }
         });
-        
-        observer.observe({ entryTypes: ['measure', 'navigation'] });
+
+        this.performanceObserver.observe({ entryTypes: ['measure', 'navigation'] });
       } catch {
         console.warn('Performance Observer not supported or failed to initialize');
       }
+    }
+  }
+
+  destroy(): void {
+    if (this.performanceObserver) {
+      this.performanceObserver.disconnect();
+      this.performanceObserver = null;
     }
   }
 

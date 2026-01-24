@@ -23,7 +23,7 @@ export class NewtonFractal extends BaseFractal {
       
       // Complex division: (a + bi) / (c + di) = ((ac + bd) + (bc - ad)i) / (c² + d²)
       const denomMagnitude = denominatorReal * denominatorReal + denominatorImag * denominatorImag;
-      if (denomMagnitude < 1e-10) return z; // Avoid division by zero
+      if (denomMagnitude < Number.EPSILON) return z; // Avoid division by zero with machine epsilon
       
       const divisionReal = (numeratorReal * denominatorReal + numeratorImag * denominatorImag) / denomMagnitude;
       const divisionImag = (numeratorImag * denominatorReal - numeratorReal * denominatorImag) / denomMagnitude;
@@ -39,7 +39,7 @@ export class NewtonFractal extends BaseFractal {
       maxIterations: 50,
       center: { real: 0.0, imag: 0.0 },
       zoom: 3.0,
-      colorPalette: 'turbo',
+      colorPalette: 'rainbow',
       precision: 'highp'
     },
     interestingLocations: [

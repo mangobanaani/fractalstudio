@@ -201,24 +201,26 @@ export function FractalStudio() {
   const handleTouchStart = useCallback((event: React.TouchEvent) => {
     event.preventDefault();
     const touches = Array.from(event.touches);
-    
-    if (touches.length === 1) {
-      const rect = canvasRef.current!.getBoundingClientRect();
+
+    if (!canvasRef.current) return;
+
+    if (touches.length === 1 && touches[0]) {
+      const rect = canvasRef.current.getBoundingClientRect();
       const touch = touches[0];
       const x = touch.clientX - rect.left;
       const y = touch.clientY - rect.top;
-      
+
       setGestureState(prev => ({
         ...prev,
         isPanning: true,
         lastPanPosition: { x, y }
       }));
-    } else if (touches.length === 2) {
+    } else if (touches.length === 2 && touches[0] && touches[1]) {
       const distance = Math.sqrt(
         Math.pow(touches[1].clientX - touches[0].clientX, 2) +
         Math.pow(touches[1].clientY - touches[0].clientY, 2)
       );
-      
+
       setGestureState(prev => ({
         ...prev,
         isZooming: true,
@@ -231,46 +233,48 @@ export function FractalStudio() {
   const handleTouchMove = useCallback((event: React.TouchEvent) => {
     event.preventDefault();
     const touches = Array.from(event.touches);
-    
-    if (touches.length === 1 && gestureState.isPanning) {
-      const rect = canvasRef.current!.getBoundingClientRect();
+
+    if (!canvasRef.current) return;
+
+    if (touches.length === 1 && gestureState.isPanning && touches[0] && gestureState.lastPanPosition) {
+      const rect = canvasRef.current.getBoundingClientRect();
       const touch = touches[0];
       const x = touch.clientX - rect.left;
       const y = touch.clientY - rect.top;
-      
-      const deltaX = x - gestureState.lastPanPosition!.x;
-      const deltaY = y - gestureState.lastPanPosition!.y;
-      
+
+      const deltaX = x - gestureState.lastPanPosition.x;
+      const deltaY = y - gestureState.lastPanPosition.y;
+
       const zoomFactor = viewport.zoom;
       const aspectRatio = viewport.aspectRatio;
-      
+
       const complexDeltaX = (deltaX / rect.width) * zoomFactor * aspectRatio;
       const complexDeltaY = (deltaY / rect.height) * zoomFactor;
-      
+
       const newCenter = {
         real: viewport.center.real - complexDeltaX,
         imag: viewport.center.imag + complexDeltaY
       };
-      
+
       setViewport(prev => ({ ...prev, center: newCenter }));
       setCurrentParams(prev => ({ ...prev, center: newCenter }));
-      
+
       setGestureState(prev => ({
         ...prev,
         lastPanPosition: { x, y }
       }));
-    } else if (touches.length === 2 && gestureState.isZooming) {
+    } else if (touches.length === 2 && gestureState.isZooming && touches[0] && touches[1] && gestureState.lastZoomDistance) {
       const distance = Math.sqrt(
         Math.pow(touches[1].clientX - touches[0].clientX, 2) +
         Math.pow(touches[1].clientY - touches[0].clientY, 2)
       );
-      
-      const zoomFactor = distance / gestureState.lastZoomDistance!;
+
+      const zoomFactor = distance / gestureState.lastZoomDistance;
       const newZoom = Math.max(0.001, Math.min(1000, viewport.zoom / zoomFactor));
-      
+
       setViewport(prev => ({ ...prev, zoom: newZoom }));
       setCurrentParams(prev => ({ ...prev, zoom: newZoom }));
-      
+
       setGestureState(prev => ({
         ...prev,
         lastZoomDistance: distance

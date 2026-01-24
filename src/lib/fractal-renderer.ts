@@ -37,7 +37,7 @@ export class FractalRenderer {
   constructor(canvas: HTMLCanvasElement, initialParams: Partial<FractalParams> = {}) {
     this.canvas = canvas;
     this.currentParams = validateFractalParams(initialParams);
-    
+
     // Initialize viewport
     this.viewport = {
       center: this.currentParams.center,
@@ -47,34 +47,42 @@ export class FractalRenderer {
       aspectRatio: canvas.width / canvas.height
     };
 
-    // Initialize WebGL context
-    this.contextManager = new WebGLContextManager(
-      canvas,
-      {
-        type: 'triple',
-        swapStrategy: 'discard',
-        width: canvas.width,
-        height: canvas.height
-      },
-      {
-        version: 2,
-        antialias: false,
-        alpha: false,
-        depth: false,
-        stencil: false,
-        preserveDrawingBuffer: false,
-        powerPreference: 'high-performance'
+    try {
+      // Initialize WebGL context
+      this.contextManager = new WebGLContextManager(
+        canvas,
+        {
+          type: 'triple',
+          swapStrategy: 'discard',
+          width: canvas.width,
+          height: canvas.height
+        },
+        {
+          version: 2,
+          antialias: false,
+          alpha: false,
+          depth: false,
+          stencil: false,
+          preserveDrawingBuffer: false,
+          powerPreference: 'high-performance'
+        }
+      );
+
+      const gl = this.contextManager.getContext();
+      if (!gl) {
+        throw this.createError('WEBGL_CONTEXT_LOST', 'Failed to initialize WebGL context', false);
       }
-    );
+      this.gl = gl;
 
-    const gl = this.contextManager.getContext();
-    if (!gl) {
-      throw this.createError('WEBGL_CONTEXT_LOST', 'Failed to initialize WebGL context', false);
+      this.setupContextLossHandlers();
+      this.initializeRenderer();
+    } catch (error) {
+      // Clean up resources on initialization failure
+      if (this.contextManager) {
+        this.contextManager.destroy();
+      }
+      throw error;
     }
-    this.gl = gl;
-
-    this.setupContextLossHandlers();
-    this.initializeRenderer();
   }
 
   private setupContextLossHandlers(): void {
@@ -413,13 +421,27 @@ export class FractalRenderer {
     // Reload shader if fractal type changed
     if (newParams.fractalType && newParams.fractalType !== oldParams.fractalType) {
       console.log('Fractal type changed from', oldParams.fractalType, 'to', newParams.fractalType);
-      this.loadShader(this.currentParams.colorPalette).catch(console.error);
+      this.loadShader(this.currentParams.colorPalette).catch((error) => {
+        console.error('Failed to load shader for fractal type:', error);
+        // Fallback to previous fractal type
+        this.currentParams.fractalType = oldParams.fractalType;
+        alert(`Failed to load ${newParams.fractalType} fractal. Reverting to ${oldParams.fractalType}.`);
+      });
     }
 
     // Reload shader if color palette changed
     if (newParams.colorPalette && newParams.colorPalette !== oldParams.colorPalette) {
-      this.loadShader(this.currentParams.colorPalette).catch(console.error);
-      this.updateColorPalette(this.currentParams.colorPalette).catch(console.error);
+      this.loadShader(this.currentParams.colorPalette).catch((error) => {
+        console.error('Failed to load shader for color palette:', error);
+        // Fallback to previous palette
+        this.currentParams.colorPalette = oldParams.colorPalette;
+      });
+      this.updateColorPalette(this.currentParams.colorPalette).catch((error) => {
+        console.error('Failed to update color palette:', error);
+        // Fallback to previous palette
+        this.currentParams.colorPalette = oldParams.colorPalette;
+        alert(`Failed to load ${newParams.colorPalette} palette. Reverting to ${oldParams.colorPalette}.`);
+      });
     }
 
     // Force immediate render when important parameters change

@@ -194,7 +194,7 @@ export interface FractalError extends Error {
 
 // Type guards for runtime validation
 export const isFractalType = (value: string): value is FractalType => {
-  return ['mandelbrot', 'julia', 'burning-ship', 'lyapunov'].includes(value);
+  return ['mandelbrot', 'julia', 'burning-ship', 'lyapunov', 'tricorn', 'celtic', 'perpendicular', 'heart', 'newton', 'phoenix', 'lambda'].includes(value);
 };
 
 export const isShaderPrecision = (value: string): value is ShaderPrecision => {
